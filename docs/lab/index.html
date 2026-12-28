@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src https://raw.githubusercontent.com; frame-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>SigueAuto LAB</title>
+<link rel="icon" href="https://raw.githubusercontent.com/javiermedranoD/SIGUEauto/main/icono.png">
+<link rel="apple-touch-icon" href="https://raw.githubusercontent.com/javiermedranoD/SIGUEauto/main/icono.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6f7;color:#002938;font:16px/1.55 system-ui}main{padding:28px;background:white;border-radius:20px;margin:10vh auto;width:min(92%,460px)}img{border-radius:16px}h1{font-size:26px;letter-spacing:-1px;margin:10px 0}span{color:#008571}small{color:#426373}a{display:block;border-radius:10px;padding:12px 16px;background:#007569;color:white;text-decoration:none;text-align:center;font-weight:600;margin:16px 0}iframe{position:fixed;inset:0;border:0;width:100%;height:100%;background:white}iframe[hidden],a[hidden]{display:none}
+</style></head><body>
+<main><img width="64" height="64" alt="" src="https://raw.githubusercontent.com/javiermedranoD/SIGUEauto/main/icono.png"><h1>Sigue<span>Auto</span> LAB</h1><p role="status">Verificando el enlace de prueba…</p><a hidden>Autorizar en Google</a><small>Solo para pruebas con datos ficticios. Usa el enlace privado de tu invitación.</small></main>
+<iframe hidden title="SigueAuto LAB" referrerpolicy="no-referrer" allow="clipboard-write"></iframe>
+<script>
+(async()=>{
+ const text=document.querySelector('p'),link=document.querySelector('a'),frame=document.querySelector('iframe');
+ addEventListener('hashchange',()=>location.reload());
+ const id=location.hash.slice(1);
+ if(self!==top||location.origin!=='https://javiermedranod.github.io'||location.pathname!=='/SIGUEauto/lab/'){text.textContent='Abre la prueba en una pestaña independiente.';return}
+ const digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(id));
+ if(Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')!=='f6402a61e30a96ed007d4375984fc5070e25f196c0f7d152b069d1bf0d3c4ed0'){text.textContent='Abre el enlace completo de LAB desde tu invitación.';return}
+ const url='https://script.google.com/macros/s/'+id+'/exec';
+ link.href=url;link.hidden=false;text.textContent='Conectando con Google… Si es tu primer ingreso, autoriza la prueba en Google y vuelve a abrir este enlace.';
+ let child,origin,nonce;
+ addEventListener('message',e=>{
+  const m=e.data;
+  if(!e.source||!m||!/^https:\/\/(?:script\.google\.com|(?:[a-z0-9-]+-)?script\.googleusercontent\.com)$/.test(e.origin))return;
+  if(m.type==='SA112_HELLO'&&typeof m.key==='string'&&m.key.length===32){
+    child=e.source;origin=e.origin;nonce=m.key;
+    child.postMessage({type:'SA112_OK',key:nonce},origin)
+  }else if(m.type==='SA112_READY'&&e.source===child&&e.origin===origin&&nonce===m.key){
+    document.querySelector('main').hidden=true;frame.hidden=false
+  }
+ });
+ frame.src=url+'?vista=lab112';
+ setTimeout(()=>{if(frame.hidden)text.textContent='Google aún no ha confirmado el acceso. Abre la prueba en Google con la cuenta invitada. Verifica que el proyecto LAB tenga la versión 0.11.2 y vuelve a intentarlo.'},16000)
+})()
+</script></body></html>
