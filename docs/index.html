@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://raw.githubusercontent.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; frame-src https://script.google.com https://*.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<title>SigueAuto · Prueba de integración</title>
+<link rel="icon" href="https://raw.githubusercontent.com/javiermedranoD/SIGUEauto/main/icono.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf5f5;color:#002938;font:16px/1.5 system-ui}main{width:min(92%,520px);margin:8vh auto;padding:clamp(20px,5vw,38px);background:white;border-radius:22px;box-shadow:0 16px 60px #00293810}img{width:64px;border-radius:16px}h1{margin:8px 0 0;letter-spacing:-1px}h1 span{color:#008571}p{color:#415966}label{font-weight:600}input,button,a{font:inherit;border-radius:10px;padding:12px}input{display:block;width:100%;border:1px solid #90aead;margin:8px 0 14px}button,a{display:inline-block;border:0;background:#007463;color:white;font-weight:600;cursor:pointer;text-decoration:none}small{display:block;margin-top:16px}nav{display:flex;gap:8px;align-items:center;background:#002938;padding:6px;font-size:14px}nav a,nav button{padding:9px}nav button{background:transparent;margin-left:auto}iframe{border:0;width:100%;flex:1;background:white}section{display:flex;flex-direction:column;height:100vh;height:100dvh}[hidden]{display:none!important}
+</style>
+<main><img src="https://raw.githubusercontent.com/javiermedranoD/SIGUEauto/main/icono.png" alt=""><h1>Sigue<span>Auto</span></h1><strong>Prueba de integración</strong>
+<p>Comprueba si tu navegador permite abrir la aplicación dentro de esta página. El enlace se usa en esta pestaña y se envía a Google para cargar la aplicación. Esta página no lo guarda.</p>
+<label for="link">Enlace de la aplicación web</label><input id="link" type="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/…/exec">
+<button id="go">Probar vista integrada</button><p id="msg" role="status"></p><small>Si la vista queda vacía o Google bloquea la conexión, elige «Abrir en Google». No introduzcas contraseñas en esta página.</small></main>
+<section hidden><nav><a target="_blank" rel="noopener noreferrer">Abrir en Google ↗</a><button id="back">Cerrar prueba</button></nav><iframe title="SigueAuto en Google Apps Script" referrerpolicy="no-referrer"></iframe></section>
+<script>
+const get=s=>document.querySelector(s),input=get('input'),frame=get('iframe');
+get('#go').onclick=()=>{
+ const v=input.value.trim();
+ if(!/^https:\/\/script\.google\.com\/(?:a\/macros\/[a-z0-9.-]+|macros)(?:\/u\/\d+)?\/s\/[A-Za-z0-9_-]+\/exec$/i.test(v)){get('#msg').textContent='Usa el enlace de Google Apps Script que termina en /exec, sin parámetros.';return}
+ input.value='';get('a').href=v;get('main').hidden=true;get('section').hidden=false;frame.src=v
+};
+get('#back').onclick=()=>{frame.removeAttribute('src');get('a').removeAttribute('href');get('section').hidden=true;get('main').hidden=false;get('#msg').textContent='Prueba cerrada.'};
+</script></html>
